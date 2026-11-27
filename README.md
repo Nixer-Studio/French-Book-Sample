@@ -6,4 +6,6 @@ Interactive talking e-book prototype by Nixer Studio.
 - `/app/` – mobile-first PWA version
 - `/downloads/` – APK, single-file offline HTML, EPUB3
 
-Audio: offline neural TTS (Piper fr_FR siwis, CC-BY 4.0). Song music is a placeholder.
+Audio: generated with ElevenLabs (French voice "Claire"); word and sentence highlight timings come from the generated audio. Song (vocals and instrumental) is generated with ElevenLabs Music. Lyric line timing in the song is still approximate.
+
+Regenerate audio: `ELEVENLABS_API_KEY=... python3 tools/elevenlabs/build_book_audio.py`
