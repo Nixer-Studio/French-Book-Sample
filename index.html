@@ -137,7 +137,7 @@ function render(){
     sentEls[s.id]={box,words:wes};
     if(s.kind!=='lyric'){const b=el('button','spk',`left:${(ub[0]-2)/W*100}%;top:${(ub[1]+ub[3]/2)/H*100}%;transform:translate(-100%,-50%)`,SPK);b.setAttribute('aria-label','Écouter la phrase');b.onclick=e=>{e.stopPropagation();playSentence(s)};root.appendChild(b)}
   });
-  const sb=document.getElementById('songbar'); sb.classList.remove('on'); sb.innerHTML='<div class="hint">👆 الكلمة: اضغط عليها · الجملة: اضغط 🔊</div>'; if(pg.quiz)renderQuiz(pg,root); root.appendChild(el('div','wm','','Nixer studio')); if(pg.song)renderSong(pg,root);
+  const sb=document.getElementById('songbar'); sb.classList.remove('on'); sb.innerHTML='<div class="hint">👆 لسماع الكلمة اضغط عليها · لسماع الجملة اضغط 🔊</div>'; if(pg.quiz)renderQuiz(pg,root); root.appendChild(el('div','wm','','Nixer studio')); if(pg.song)renderSong(pg,root);
   document.getElementById('pgn').textContent=`ص ${pg.num}`;
   document.querySelectorAll('.thumbs div').forEach((d,i)=>d.classList.toggle('cur',i===pi));
 }
