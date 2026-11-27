@@ -45,7 +45,7 @@ header button.on{background:var(--vert);color:#333}
 .mt.sel{background:var(--vert);transform:scale(1.06)} .mt.hov{background:#fff3b0} .mt{transition:transform .1s} .mt.done{background:#e8f7df;border-color:#2e8b2e;color:#2e8b2e}
 svg.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .score{position:absolute;right:3%;top:37%;background:var(--rose);color:#fff;border-radius:12px;padding:.3em .7em;font-weight:700;font-size:clamp(9px,1.7vw,18px)}
-.songbtn{display:flex;height:58px;align-items:center;gap:8px;justify-content:center;padding:8px;background:#fff5f8;border-top:1px solid #e3d6dc;direction:rtl;flex-wrap:nowrap}.songbtn button{flex:1;max-width:260px;white-space:nowrap;padding:.6em .5em!important}.songbtn .hint{font-size:13px;color:#7a5a66;text-align:center;line-height:1.35;padding:0 8px}
+.songbtn{display:flex;height:58px;align-items:center;gap:8px;justify-content:center;padding:8px;background:#fff5f8;border-top:1px solid #e3d6dc;direction:rtl;flex-wrap:nowrap}.songbtn button{flex:1;max-width:260px;white-space:nowrap;padding:.6em .5em!important}.songbtn .hint{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;color:#7a5a66;text-align:center;line-height:1.35;padding:0 8px}
 .songbtn button{border:0;border-radius:999px;background:var(--rose);color:#fff;font:inherit;font-weight:700;padding:.5em 1em;cursor:pointer;box-shadow:0 3px 10px #0003;font-size:15px;direction:rtl}
 .songbtn button.alt{background:#fff;color:var(--rose);border:2px solid var(--rose)}
 .tag{position:absolute;left:3%;bottom:1%;font-size:clamp(7px,1.1vw,12px);background:#fff8d6;border:1px solid #e9d27a;border-radius:6px;padding:2px 6px;direction:rtl}
@@ -137,7 +137,7 @@ function render(){
     sentEls[s.id]={box,words:wes};
     if(s.kind!=='lyric'){const b=el('button','spk',`left:${(ub[0]-2)/W*100}%;top:${(ub[1]+ub[3]/2)/H*100}%;transform:translate(-100%,-50%)`,SPK);b.setAttribute('aria-label','Écouter la phrase');b.onclick=e=>{e.stopPropagation();playSentence(s)};root.appendChild(b)}
   });
-  const sb=document.getElementById('songbar'); sb.classList.remove('on'); sb.innerHTML='<div class="hint">👆 اضغط على أي <b>كلمة</b> تسمع نطقها · اضغط 🔊 أو حوالين الجملة تسمعها كاملة</div>'; if(pg.quiz)renderQuiz(pg,root); root.appendChild(el('div','wm','','Nixer studio')); if(pg.song)renderSong(pg,root);
+  const sb=document.getElementById('songbar'); sb.classList.remove('on'); sb.innerHTML='<div class="hint">👆 الكلمة: اضغط عليها · الجملة: اضغط 🔊</div>'; if(pg.quiz)renderQuiz(pg,root); root.appendChild(el('div','wm','','Nixer studio')); if(pg.song)renderSong(pg,root);
   document.getElementById('pgn').textContent=`ص ${pg.num}`;
   document.querySelectorAll('.thumbs div').forEach((d,i)=>d.classList.toggle('cur',i===pi));
 }
