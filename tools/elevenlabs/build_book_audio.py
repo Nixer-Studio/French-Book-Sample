@@ -234,6 +234,9 @@ def gen_speech(name: str, text: str, voice: str):
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
     raw = CACHE_DIR / f"{name}.raw.mp3"
     meta = CACHE_DIR / f"{name}.json"
+    # A "…" makes the voice hesitate and sometimes say "non"; a comma has the same
+    # length, so the character alignment still maps onto the displayed text.
+    text = text.replace("…", ",")
     key = {"text": text, "voice": voice, "model": MODEL}
     if raw.exists() and meta.exists():
         cached = json.loads(meta.read_text(encoding="utf-8"))
